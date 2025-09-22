@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toko Bunga Pink — TokoBunga</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Toko Buket Bunga 💕</h1>
+      <nav>
+        <button id="btn-add" class="btn btn-outline">Tambah Produk</button>
+        <button id="btn-orders" class="btn">Pesanan</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Selamat datang di Toko Bunga Pink</h2>
+      <p>Temukan rangkaian bunga cantik, lengkap dengan foto, harga, dan penjelasan tiap bunga.</p>
+    </section>
+
+    <section id="products" class="product-grid" aria-live="polite">
+      <!-- Produk akan dirender di sini oleh JavaScript -->
+    </section>
+  </main>
+
+  <!-- Form Tambah Produk (modal sederhana) -->
+  <dialog id="dialog-add" class="modal">
+    <form id="form-add" method="dialog">
+      <h3>Tambah Produk Bunga</h3>
+      <label>Nama Bunga<input type="text" id="p-name" required></label>
+      <label>Harga (Rp) <input type="number" id="p-price" min="0" required></label>
+      <label>Deskripsi <textarea id="p-desc" rows="4" required></textarea></label>
+      <label>Gambar (jpg/png) <input type="file" id="p-image" accept="image/*"></label>
+      <img id="preview" alt="preview" style="max-width:120px; display:none; border-radius:8px; margin-top:8px;"/>
+      <menu class="dialog-menu">
+        <button id="add-save" class="btn">Simpan</button>
+        <button id="add-cancel" class="btn btn-outline" type="button">Batal</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- Dialog Pesanan -->
+  <dialog id="dialog-order" class="modal">
+    <h3>Pesanan</h3>
+    <div id="orders-list">
+      <!-- Daftar pesanan akan muncul di sini -->
+    </div>
+    <menu>
+      <button id="close-orders" class="btn btn-outline">Tutup</button>
+    </menu>
+  </dialog>
+
+  <!-- Dialog Checkout per produk -->
+  <dialog id="dialog-checkout" class="modal">
+    <form id="form-order" method="dialog">
+      <h3 id="checkout-title">Pesan Bunga</h3>
+      <input type="hidden" id="order-product-id">
+      <label>Nama Pemesan <input type="text" id="order-name" required></label>
+      <label>Alamat <textarea id="order-address" rows="3" required></textarea></label>
+      <label>Jumlah <input type="number" id="order-qty" value="1" min="1" required></label>
+      <p id="order-price">Total: Rp 0</p>
+      <menu>
+        <button id="order-confirm" class="btn">Konfirmasi Pesan</button>
+        <button id="order-cancel" class="btn btn-outline" type="button">Batal</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> TokoBunga — Semua hak dilindungi</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
